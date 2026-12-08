@@ -8,9 +8,12 @@
   },
   "author": "Kyle Johnson <kyle@vacantminded.com>",
   "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
   "dependencies": {
+    "@aws-sdk/client-route-53": "^3.1186.0",
     "async": "^1.4.2",
-    "aws-sdk": "^2.2.3",
     "commander": "^2.8.1",
     "ipify": "^1.0.5"
   }

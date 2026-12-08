@@ -1,8 +1,12 @@
 var async = require('async');
 var ipify = require('ipify');
 var opts  = require('commander');
-var AWS   = require('aws-sdk'),
-  route53 = new AWS.Route53({ apiVersion: '2013-04-01' });
+var Route53 = require('@aws-sdk/client-route-53');
+
+// Route53 is a global service; SDK v2 needed no region for it, v3 does.
+var route53 = new Route53.Route53Client({
+  region: process.env.AWS_REGION || 'us-east-1'
+});
 
 function getIpAddress(opts, next) {
   ipify(function(err, ip, data) {
@@ -32,7 +36,11 @@ function ipAddressReceived(opts, ipAddress, data, next) {
     }
   };
 
-  route53.changeResourceRecordSets(params, next);
+  route53
+    .send(new Route53.ChangeResourceRecordSetsCommand(params))
+    .then(function(data) {
+      next(null, data);
+    }, next);
 }
 
 opts
